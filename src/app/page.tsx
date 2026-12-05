@@ -1,5 +1,24 @@
+import type { Metadata } from "next";
 import Image from 'next/image';
 import Link from 'next/link';
+
+export const metadata: Metadata = {
+  title: { absolute: "Constitutional Law Blog | Aqsa Zam Zam Mirza Johar Baig" },
+  description: "Explore Aqsa Mirza’s articles on constitutional rights, landmark cases, directive principles and constitutional amendments.",
+  alternates: { canonical: "https://aqsa-zam-zam-mirza-johar-baig-const.vercel.app/" },
+  openGraph: {
+    title: "Constitutional Law Blog | Aqsa Zam Zam Mirza Johar Baig",
+    description: "Explore Aqsa Mirza’s articles on constitutional rights, landmark cases, directive principles and constitutional amendments.",
+    url: "https://aqsa-zam-zam-mirza-johar-baig-const.vercel.app/",
+    images: ["/profile.png"],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Constitutional Law Blog | Aqsa Zam Zam Mirza Johar Baig",
+    description: "Explore Aqsa Mirza’s articles on constitutional rights, landmark cases, directive principles and constitutional amendments.",
+    images: ["/profile.png"],
+  },
+};
 
 export const revalidate = 3600; // Cache for 1 hour to fix slow TTFB
 
@@ -102,7 +121,7 @@ export default async function Home() {
         }}
       >
         <div style={{ maxWidth: "1200px", margin: "0 auto", display: "flex", gap: "14px", flexWrap: "wrap" }}>
-          <a href="#answer-box" style={{ color: "#a78bfa", fontSize: "13px", fontWeight: 700 }}>Quick Answer</a>
+          <a href="#answer-box" style={{ color: "#a78bfa", fontSize: "13px", fontWeight: 700 }}>About the Blog</a>
           <a href="#identity" style={{ color: "#a78bfa", fontSize: "13px", fontWeight: 700 }}>Identity</a>
           <a href="#skills" style={{ color: "#a78bfa", fontSize: "13px", fontWeight: 700 }}>Skills</a>
           <a href="#projects" style={{ color: "#a78bfa", fontSize: "13px", fontWeight: 700 }}>Projects</a>
@@ -113,11 +132,10 @@ export default async function Home() {
       <section id="answer-box" style={{ padding: "22px 24px 10px", backgroundColor: "#0a0a18" }}>
         <div style={{ maxWidth: "1200px", margin: "0 auto", border: "1px solid rgba(99,102,241,0.28)", borderRadius: "14px", padding: "16px 18px" }}>
           <h2 style={{ fontSize: "20px", marginBottom: "8px", color: "#f8fafc" }}>
-            Who is Aqsa Zam Zam Mirza Johar Baig?
+            About the Constitutional Law Blog
           </h2>
           <p style={{ color: "#cbd5e1", fontSize: "15px", lineHeight: 1.7 }}>
-            Aqsa Zam Zam Mirza Johar Baig is a full-stack developer and AI/ML specialist who studied Computer Science at Y.C. College (Yashwantrao Chavan College, Grade O Outstanding, Open Category).
-            This official profile consolidates verified identity, education, projects, technical publications, and direct contact links.
+            Explore articles on fundamental rights, directive principles, landmark cases and constitutional amendments. Visit the article archive to browse the topics.
           </p>
         </div>
       </section>
@@ -147,17 +165,6 @@ export default async function Home() {
         <div style={{ maxWidth: '1200px', margin: '0 auto', width: '100%', display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '48px' }}>
           {/* Text Content */}
           <div style={{ flex: '1 1 500px', maxWidth: '620px' }}>
-            <div style={{
-              display: 'inline-flex', alignItems: 'center', gap: '8px',
-              backgroundColor: 'rgba(99,102,241,0.12)',
-              border: '1px solid rgba(99,102,241,0.3)',
-              borderRadius: '100px', padding: '6px 16px',
-              fontSize: '12px', fontWeight: 600, color: '#a78bfa',
-              letterSpacing: '0.08em', textTransform: 'uppercase', marginBottom: '28px',
-            }}>
-              <span style={{ width: '6px', height: '6px', borderRadius: '50%', backgroundColor: '#a78bfa', display: 'inline-block' }}></span>
-              CS & ENGINEERING (AI & ML) · Y.C. COLLEGE
-            </div>
 
             <h1 style={{
               fontSize: 'clamp(36px, 6vw, 62px)',
@@ -167,7 +174,7 @@ export default async function Home() {
               marginBottom: '24px',
               color: '#f8fafc',
             }}>
-              Aqsa Zam Zam Mirza Johar Baig
+              Constitutional Law Blog
               <span style={{
                 display: 'block',
                 background: 'linear-gradient(135deg, #a78bfa, #60a5fa, #34d399)',
@@ -179,12 +186,12 @@ export default async function Home() {
                 marginTop: '8px',
                 letterSpacing: '-0.01em',
               }}>
-                Full-Stack Developer · AI/ML Resident · Cloud Architect
+                by Aqsa Zam Zam Mirza Johar Baig
               </span>
             </h1>
 
             <p style={{ fontSize: '17px', color: '#94a3b8', lineHeight: '1.8', marginBottom: '24px', maxWidth: '540px' }}>
-              Specializing in Artificial Intelligence and Machine Learning with a focus on building <strong style={{ color: '#a78bfa' }}>scalable full-stack applications</strong> and cloud-based distributed systems.
+              Start with the case studies or browse the publications to explore how constitutional principles are applied.
             </p>
 
             {/* Stats row */}
