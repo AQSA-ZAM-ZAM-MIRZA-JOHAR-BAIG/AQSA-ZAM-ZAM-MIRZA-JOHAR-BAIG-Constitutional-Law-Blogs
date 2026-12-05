@@ -108,9 +108,10 @@ export default async function PostsPage({
             name="search" 
             defaultValue={search || ""} 
             placeholder="Search articles..." 
+            aria-label="Search articles"
             className={styles.searchInput}
           />
-          <select name="category" defaultValue={category || ""} className={styles.searchInput}>
+          <select name="category" aria-label="Category" defaultValue={category || ""} className={styles.searchInput}>
             <option value="">All Categories</option>
             <option value="General">General</option>
             <option value="AI & ML">AI & ML</option>

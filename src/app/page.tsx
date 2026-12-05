@@ -164,7 +164,7 @@ export default async function Home() {
 
         <div style={{ maxWidth: '1200px', margin: '0 auto', width: '100%', display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '48px' }}>
           {/* Text Content */}
-          <div style={{ flex: '1 1 500px', maxWidth: '620px' }}>
+          <div style={{ flex: '1 1 500px', minWidth: 0, maxWidth: '620px' }}>
 
             <h1 style={{
               fontSize: 'clamp(36px, 6vw, 62px)',
@@ -230,10 +230,10 @@ export default async function Home() {
           </div>
 
           {/* Profile image */}
-          <div style={{ flex: '0 0 auto', display: 'flex', justifyContent: 'center' }}>
+          <div style={{ flex: '0 1 320px', minWidth: 0, maxWidth: '100%', display: 'flex', justifyContent: 'center' }}>
             <div style={{
               position: 'relative',
-              width: '320px', height: '320px',
+              width: '100%', aspectRatio: '1',
             }}>
               {/* Glowing ring */}
               <div style={{
@@ -306,7 +306,7 @@ export default async function Home() {
 
           <div style={{
             display: 'grid',
-            gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))',
+            gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 300px), 1fr))',
             gap: '20px',
           }}>
             {technicalSkills.map((skill, i) => (
@@ -416,7 +416,7 @@ export default async function Home() {
             </h2>
           </div>
 
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))', gap: '20px' }}>
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 300px), 1fr))', gap: '20px' }}>
             {[
               {
                 icon: '🎓',
@@ -551,7 +551,7 @@ export default async function Home() {
               </p>
             </div>
 
-            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))', gap: '20px' }}>
+            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 300px), 1fr))', gap: '20px' }}>
               {recentPosts.map((post: any) => (
                 <Link key={post._id.toString()} href={`/posts/${post.slug}`} style={{
                   padding: '28px',

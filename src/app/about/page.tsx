@@ -55,30 +55,21 @@ const technicalCompetencies = [
 
 export default function About() {
   return (
-    <div className="container mx-auto px-4 py-8 max-w-5xl">
+    <article className="mx-auto w-full max-w-5xl px-5 py-8 sm:px-8 sm:py-12">
       <Breadcrumbs items={[{ label: 'About', href: '/about' }]} />
       
       {/* Header */}
-      <header className="mt-8 mb-12 text-center md:text-left">
-        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-500/10 border border-blue-500/20 text-blue-400 text-xs font-semibold uppercase tracking-wider mb-4">
-          Authoritative Profile &amp; Biography
-        </div>
-        <h1 className="text-3xl sm:text-4xl md:text-5xl font-extrabold mb-4 tracking-tight text-white font-serif">
+      <header className="mb-8 sm:mb-12">
+        <h1 className="mb-4 max-w-3xl text-3xl font-extrabold text-balance tracking-tight text-white font-serif sm:text-4xl md:text-5xl">
           About Aqsa Zam Zam Mirza Johar Baig
         </h1>
-        <p className="text-base sm:text-lg text-slate-300 max-w-3xl leading-relaxed">
+        <p className="max-w-[65ch] text-base leading-relaxed text-slate-300 sm:text-lg">
           Computer Science undergraduate specializing in Artificial Intelligence and Machine Learning, with deep expertise in scalable full-stack development, cloud computing, and constitutional legal-tech research.
         </p>
-        <div className="flex flex-wrap items-center gap-4 text-xs text-slate-400 mt-4">
-          <span className="flex items-center gap-1.5">
-            <span className="w-2 h-2 rounded-full bg-emerald-400"></span>
-            Pune, Maharashtra, India
-          </span>
-          <span>•</span>
-          <span>Y.C. College (Grade O Outstanding, Open Category)</span>
-          <span>•</span>
-          <span>Last Updated: March 2026</span>
-        </div>
+        <ul className="mt-5 flex flex-wrap gap-x-5 gap-y-2 text-sm text-slate-400">
+          <li>Pune, Maharashtra, India</li>
+          <li>Y.C. College (Grade O Outstanding, Open Category)</li>
+        </ul>
       </header>
 
       {/* Bio / Executive Summary Card */}
@@ -86,7 +77,7 @@ export default function About() {
         <h2 className="text-xl sm:text-2xl font-bold text-white mb-4 flex items-center gap-2">
           <span>Biography &amp; Background</span>
         </h2>
-        <div className="space-y-4 text-slate-300 text-base sm:text-lg leading-relaxed">
+        <div className="max-w-[70ch] space-y-4 text-base leading-relaxed text-slate-300 sm:text-lg">
           <p>
             I am <strong className="text-white">Aqsa Zam Zam Mirza Johar Baig</strong> (also known as <strong className="text-white">Aqsa Mirza</strong>), a high-achieving Computer Science student at <strong className="text-white">Y.C. College (Yashwantrao Chavan College)</strong> under the Open Category with a Grade O (Outstanding) academic standing.
           </p>
@@ -98,7 +89,7 @@ export default function About() {
 
       {/* Education & Academic Excellence Card */}
       <section className="mb-14">
-        <div className="flex items-center justify-between mb-6">
+        <div className="mb-6 flex flex-wrap items-center justify-between gap-3">
           <h2 className="text-2xl font-bold text-white font-serif flex items-center gap-2">
             <span>Education &amp; Academic Excellence</span>
           </h2>
@@ -196,6 +187,6 @@ export default function About() {
           — Aqsa Zam Zam Mirza Johar Baig
         </p>
       </section>
-    </div>
+    </article>
   );
 }

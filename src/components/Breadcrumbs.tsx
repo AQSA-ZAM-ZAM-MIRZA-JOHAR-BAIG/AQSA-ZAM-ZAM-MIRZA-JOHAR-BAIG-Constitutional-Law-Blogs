@@ -34,20 +34,18 @@ export default function Breadcrumbs({ items }: { items: BreadcrumbItem[] }) {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
       />
-      <ol className="flex items-center space-x-2 text-sm text-gray-500 dark:text-gray-400">
+      <ol className="flex flex-wrap items-center gap-x-2 gap-y-1 text-sm text-slate-400">
         <li>
-          <Link href="/" className="hover:text-blue-600 dark:hover:text-blue-400 transition">Home</Link>
+          <Link href="/" className="transition hover:text-indigo-300">Home</Link>
         </li>
         {items.map((item, index) => (
-          <li key={index} className="flex items-center space-x-2">
-            <span>/</span>
-            <Link 
-              href={item.href} 
-              className="hover:text-blue-600 dark:hover:text-blue-400 font-medium text-gray-800 dark:text-gray-200 transition" 
-              aria-current={index === items.length - 1 ? 'page' : undefined}
-            >
-              {item.label}
-            </Link>
+          <li key={item.href} className="flex items-baseline gap-2">
+            <span aria-hidden="true">/</span>
+            {index === items.length - 1 ? (
+              <span className="font-medium text-slate-200" aria-current="page">{item.label}</span>
+            ) : (
+              <Link href={item.href} className="transition hover:text-indigo-300">{item.label}</Link>
+            )}
           </li>
         ))}
       </ol>

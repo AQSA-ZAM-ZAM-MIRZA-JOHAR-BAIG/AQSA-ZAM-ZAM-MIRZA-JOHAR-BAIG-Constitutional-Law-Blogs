@@ -31,7 +31,7 @@ export default function Navbar() {
   ];
 
   return (
-    <nav style={{
+    <nav aria-label="Main navigation" style={{
       position: 'fixed',
       top: 0,
       left: 0,
@@ -70,8 +70,8 @@ export default function Navbar() {
           </Link>
 
           {/* Desktop Nav */}
-          <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-            {navLinks.map((link) => (
+          <div className="hidden items-center gap-2 lg:flex">
+            {navLinks.filter((link) => link.path !== '/contact').map((link) => (
               <Link key={link.name} href={link.path} style={{
                 textDecoration: 'none',
                 padding: '8px 14px',
@@ -95,7 +95,7 @@ export default function Navbar() {
                 {link.name}
               </Link>
             ))}
-            <a href="/contact" style={{
+            <Link href="/contact" style={{
               textDecoration: 'none',
               padding: '8px 18px',
               borderRadius: '8px',
@@ -108,22 +108,17 @@ export default function Navbar() {
               marginLeft: '8px',
             }}>
               Contact
-            </a>
+            </Link>
           </div>
 
           {/* Mobile Toggle */}
           <button
-            onClick={() => setIsOpen(!isOpen)}
-            style={{
-              display: 'none',
-              background: 'none',
-              border: 'none',
-              color: '#cbd5e1',
-              cursor: 'pointer',
-              padding: '8px',
-            }}
-            className="mobile-menu-btn"
-            aria-label="Toggle menu"
+            type="button"
+            onClick={() => setIsOpen((open) => !open)}
+            className="cursor-pointer rounded-lg p-2.5 text-slate-300 hover:bg-indigo-500/15 focus-visible:outline focus-visible:outline-indigo-400 lg:hidden"
+            aria-label={isOpen ? 'Close menu' : 'Open menu'}
+            aria-expanded={isOpen}
+            aria-controls="mobile-navigation"
           >
             <svg width="24" height="24" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d={isOpen ? "M6 18L18 6M6 6l12 12" : "M4 6h16M4 12h16M4 18h16"} />
@@ -133,12 +128,16 @@ export default function Navbar() {
       </div>
 
       {/* Mobile Menu */}
-      {isOpen && (
-        <div style={{
+      <div
+        id="mobile-navigation"
+        hidden={!isOpen}
+        className="max-h-[calc(100dvh-70px)] overflow-y-auto lg:hidden"
+        style={{
           backgroundColor: 'rgba(10,10,20,0.98)',
           borderTop: '1px solid rgba(99,102,241,0.2)',
           padding: '16px 24px',
-        }}>
+        }}
+      >
           {navLinks.map((link) => (
             <Link key={link.name} href={link.path} onClick={() => setIsOpen(false)} style={{
               display: 'block',
@@ -152,8 +151,7 @@ export default function Navbar() {
               {link.name}
             </Link>
           ))}
-        </div>
-      )}
+      </div>
     </nav>
   );
 }
