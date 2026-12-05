@@ -183,7 +183,8 @@ export default function RootLayout({
         <Navbar />
         <main style={{ flex: 1, paddingTop: '70px' }}>{children}</main>
         <Footer />
-      </body>
+      <details style={{ margin: ".5rem 1rem", fontSize: ".8125rem", lineHeight: 1.5 }}><summary style={{ cursor: "pointer", paddingBlock: ".25rem" }}>Site note</summary><p>This is a demo site.</p></details>
+</body>
     </html>
   );
 }
